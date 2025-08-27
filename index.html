@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Juego de Clicks</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #f7971e, #ffd200);
+      color: #333;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    #boton {
+      background: #ff6f61;
+      border: none;
+      padding: 20px 40px;
+      border-radius: 10px;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    #boton:hover {
+      background: #ff4b3e;
+      transform: scale(1.05);
+    }
+    #puntaje, #tiempo {
+      font-size: 28px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Mini Juego de Clicks ⏱️</h1>
+  <button id="boton">¡Haz click!</button>
+  <div id="puntaje">Puntaje: 0</div>
+  <div id="tiempo">Tiempo restante: 10s</div>
+
+  <script>
+    let puntaje = 0;
+    let tiempo = 10;
+    let juegoActivo = true;
+
+    const boton = document.getElementById("boton");
+    const puntajeDisplay = document.getElementById("puntaje");
+    const tiempoDisplay = document.getElementById("tiempo");
+
+    boton.addEventListener("click", () => {
+      if (juegoActivo) {
+        puntaje++;
+        puntajeDisplay.textContent = "Puntaje: " + puntaje;
+      }
+    });
+
+    const intervalo = setInterval(() => {
+      if (tiempo > 0) {
+        tiempo--;
+        tiempoDisplay.textContent = "Tiempo restante: " + tiempo + "s";
+      } else {
+        juegoActivo = false;
+        tiempoDisplay.textContent = "¡Se acabó el tiempo!";
+        boton.disabled = true;
+        clearInterval(intervalo);
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
